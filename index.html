@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <title>欢乐斗地主</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="rotate-mask" id="rotateMask">
+      <div class="rotate-icon">📱↻</div>
+      <div class="rotate-title">请横屏体验</div>
+      <div class="rotate-desc">斗地主在手机横屏下操作更流畅</div>
+    </div>
+    <main class="table-wrap">
+      <header class="topbar glass">
+        <h1>欢乐斗地主</h1>
+        <div class="topbar-actions">
+          <button id="themeBtn" class="ghost">主题: 默认</button>
+          <button id="musicBtn" class="ghost">音乐: 开</button>
+          <button id="sfxBtn" class="ghost">音效: 开</button>
+          <button id="restartBtn" class="primary">重新开局</button>
+        </div>
+      </header>
+
+      <section class="table glass">
+        <div class="player ai left" id="leftPlayer">
+          <img class="avatar" src="assets/avatar-a.svg" alt="小蓝头像" />
+          <div class="thinking-indicator" id="leftThinking">⏰</div>
+          <div class="name">小蓝</div>
+          <div class="tag" id="leftTag"></div>
+          <div class="count" id="leftCount">17张</div>
+          <div class="mini-cards" id="leftCards"></div>
+          <div class="seat-play seat-play-left" id="leftPlayArea"></div>
+        </div>
+
+        <div class="center">
+          <div class="landlord-cards" id="bottomCards"></div>
+          <div class="status" id="statusText">点击“重新开局”开始游戏</div>
+          <div class="seat-play seat-play-me" id="mePlayArea"></div>
+        </div>
+
+        <div class="player ai right" id="rightPlayer">
+          <img class="avatar" src="assets/avatar-b.svg" alt="小红头像" />
+          <div class="thinking-indicator" id="rightThinking">⏰</div>
+          <div class="name">小红</div>
+          <div class="tag" id="rightTag"></div>
+          <div class="count" id="rightCount">17张</div>
+          <div class="mini-cards" id="rightCards"></div>
+          <div class="seat-play seat-play-right" id="rightPlayArea"></div>
+        </div>
+
+        <div class="player me" id="mePlayer">
+          <div class="name">你</div>
+          <div class="thinking-indicator" id="meThinking">⏰</div>
+          <div class="tag" id="meTag"></div>
+          <div class="count" id="meCount">17张</div>
+          <div class="controls" id="actionControls">
+            <button id="hintBtn" class="ghost">提示</button>
+            <button id="passBtn" class="warn">不要</button>
+            <button id="playBtn" class="primary">出牌</button>
+          </div>
+          <div class="bidding" id="biddingControls">
+            <button data-bid="0" class="ghost">不叫</button>
+            <button data-bid="1">1分</button>
+            <button data-bid="2">2分</button>
+            <button data-bid="3" class="danger">3分</button>
+          </div>
+          <div class="my-cards" id="myCards"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
