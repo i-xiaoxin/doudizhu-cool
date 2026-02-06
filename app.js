@@ -417,6 +417,8 @@ function setStatus(text) {
 
 function renderMiniHand(container, count) {
   container.innerHTML = "";
+  container.dataset.count = String(count);
+  container.setAttribute("aria-label", `剩余手牌 ${count} 张`);
   const limit = Math.min(count, 14);
   for (let i = 0; i < limit; i += 1) {
     const d = document.createElement("div");
